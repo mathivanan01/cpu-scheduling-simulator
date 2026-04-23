@@ -1,0 +1,78 @@
+body {
+    font-family: Arial;
+    background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    color: black;
+    margin: 20px auto;
+    padding: 20px;
+    width: 85%;
+    border-radius: 12px;
+}
+
+input, select, button {
+    padding: 8px;
+    margin: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #203a43;
+    color: white;
+    cursor: pointer;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background: white;
+    color: black;
+}
+
+th {
+    background: #203a43;
+    color: white;
+}
+
+th, td {
+    border: 1px solid #333;
+    padding: 10px;
+}
+
+table input {
+    width: 70px;
+    text-align: center;
+}
+
+/* GANTT */
+.gantt-chart {
+    display: flex;
+    margin-top: 20px;
+}
+
+.gantt-block {
+    min-width: 50px;
+    height: 50px;
+    border: 1px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.time-row {
+    display: flex;
+}
+
+.time {
+    min-width: 50px;
+    font-size: 12px;
+    text-align: left;
+}
