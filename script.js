@@ -16,7 +16,7 @@ function addRow() {
 
 /* DELETE */
 function deleteRow(id) {
-    document.getElementById("row"+id).remove();
+    document.getElementById("row"+id)?.remove();
 }
 
 /* GET DATA */
@@ -58,7 +58,8 @@ function runScheduler() {
     else if (type === "sjf") sjf(data);
     else if (type === "srtf") srtf(data);
     else if (type === "rr") rr(data);
-    else prioritySched(data);
+    else if (type === "priority_np") priorityNP(data);
+    else if (type === "priority_p") priorityP(data);
 }
 
 /* RESULT */
@@ -120,20 +121,17 @@ function drawGantt(timeline) {
 }
 
 /* FCFS */
-function fcfs(data) {
-    let list = [...data].sort((a,b)=>a.arrival-b.arrival);
-    let time=0, timeline=[];
+function fcfs(data){
+    let list=[...data].sort((a,b)=>a.arrival-b.arrival);
+    let time=0,timeline=[];
 
     list.forEach(p=>{
         if(time<p.arrival) time=p.arrival;
 
-        for(let i=0;i<p.burst;i++){
-            timeline.push(p.id);
-            time++;
-        }
+        for(let i=0;i<p.burst;i++){ timeline.push(p.id); time++; }
 
-        p.turnaround = time-p.arrival;
-        p.waiting = p.turnaround-p.burst;
+        p.turnaround=time-p.arrival;
+        p.waiting=p.turnaround-p.burst;
     });
 
     showResult(list);
@@ -146,16 +144,12 @@ function sjf(data){
 
     while(list.length){
         let avail=list.filter(p=>p.arrival<=time);
-
-        if(!avail.length){timeline.push("-");time++;continue;}
+        if(!avail.length){ timeline.push("-"); time++; continue; }
 
         avail.sort((a,b)=>a.burst-b.burst);
         let p=avail[0];
 
-        for(let i=0;i<p.burst;i++){
-            timeline.push(p.id);
-            time++;
-        }
+        for(let i=0;i<p.burst;i++){ timeline.push(p.id); time++; }
 
         p.turnaround=time-p.arrival;
         p.waiting=p.turnaround-p.burst;
@@ -175,8 +169,7 @@ function srtf(data){
 
     while(list.some(p=>p.remaining>0)){
         let avail=list.filter(p=>p.arrival<=time && p.remaining>0);
-
-        if(!avail.length){timeline.push("-");time++;continue;}
+        if(!avail.length){ timeline.push("-"); time++; continue; }
 
         avail.sort((a,b)=>a.remaining-b.remaining);
         let p=avail[0];
@@ -212,10 +205,7 @@ function rr(data){
             let p=queue.shift();
             let exec=Math.min(q,p.remaining);
 
-            for(let i=0;i<exec;i++){
-                timeline.push(p.id);
-                time++;
-            }
+            for(let i=0;i<exec;i++){ timeline.push(p.id); time++; }
 
             p.remaining-=exec;
 
@@ -235,22 +225,18 @@ function rr(data){
     drawGantt(timeline);
 }
 
-/* PRIORITY */
-function prioritySched(data){
+/* PRIORITY NON-PREEMPTIVE */
+function priorityNP(data){
     let list=[...data],time=0,timeline=[],done=[];
 
     while(list.length){
         let avail=list.filter(p=>p.arrival<=time);
-
-        if(!avail.length){timeline.push("-");time++;continue;}
+        if(!avail.length){ timeline.push("-"); time++; continue; }
 
         avail.sort((a,b)=>a.priority-b.priority);
         let p=avail[0];
 
-        for(let i=0;i<p.burst;i++){
-            timeline.push(p.id);
-            time++;
-        }
+        for(let i=0;i<p.burst;i++){ timeline.push(p.id); time++; }
 
         p.turnaround=time-p.arrival;
         p.waiting=p.turnaround-p.burst;
@@ -260,5 +246,31 @@ function prioritySched(data){
     }
 
     showResult(done);
+    drawGantt(timeline);
+}
+
+/* PRIORITY PREEMPTIVE */
+function priorityP(data){
+    let list=data.map(p=>({...p}));
+    let time=0,timeline=[];
+
+    while(list.some(p=>p.remaining>0)){
+        let avail=list.filter(p=>p.arrival<=time && p.remaining>0);
+        if(!avail.length){ timeline.push("-"); time++; continue; }
+
+        avail.sort((a,b)=>a.priority-b.priority);
+        let p=avail[0];
+
+        p.remaining--;
+        timeline.push(p.id);
+        time++;
+
+        if(p.remaining===0){
+            p.turnaround=time-p.arrival;
+            p.waiting=p.turnaround-p.burst;
+        }
+    }
+
+    showResult(list);
     drawGantt(timeline);
 }

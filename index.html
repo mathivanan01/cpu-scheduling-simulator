@@ -12,50 +12,51 @@
 
 <div class="card">
 
-    <button onclick="addRow()">➕ Add Process</button>
+<button onclick="addRow()">➕ Add Process</button>
 
-    <table>
-        <thead>
-            <tr>
-                <th>PID</th>
-                <th>Arrival</th>
-                <th>Burst</th>
-                <th>Priority</th>
-                <th>Delete</th>
-            </tr>
-        </thead>
-        <tbody id="inputTable"></tbody>
-    </table>
+<table>
+<thead>
+<tr>
+<th>PID</th>
+<th>Arrival</th>
+<th>Burst</th>
+<th>Priority</th>
+<th>Delete</th>
+</tr>
+</thead>
+<tbody id="inputTable"></tbody>
+</table>
 
-    <br>
+<br>
 
-    <select id="algo">
-        <option value="fcfs">FCFS</option>
-        <option value="sjf">SJF</option>
-        <option value="srtf">SRTF</option>
-        <option value="rr">Round Robin</option>
-        <option value="priority">Priority</option>
-    </select>
+<select id="algo">
+<option value="fcfs">FCFS</option>
+<option value="sjf">SJF</option>
+<option value="srtf">SRTF</option>
+<option value="rr">Round Robin</option>
+<option value="priority_np">Priority (Non-Preemptive)</option>
+<option value="priority_p">Priority (Preemptive)</option>
+</select>
 
-    <input id="quantum" type="number" placeholder="Quantum (RR)">
-    <button onclick="runScheduler()">Run</button>
+<input id="quantum" type="number" placeholder="Quantum (RR)">
+<button onclick="runScheduler()">Run</button>
 
-    <h3 id="avg"></h3>
+<h3 id="avg"></h3>
 
-    <h2>Result</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>PID</th>
-                <th>WT</th>
-                <th>TAT</th>
-            </tr>
-        </thead>
-        <tbody id="resultTable"></tbody>
-    </table>
+<h2>Result</h2>
+<table>
+<thead>
+<tr>
+<th>PID</th>
+<th>WT</th>
+<th>TAT</th>
+</tr>
+</thead>
+<tbody id="resultTable"></tbody>
+</table>
 
-    <h2>Gantt Chart</h2>
-    <div id="gantt"></div>
+<h2>Gantt Chart</h2>
+<div id="gantt"></div>
 
 </div>
 
